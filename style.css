@@ -1,0 +1,433 @@
+/* General Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary-color: #e91e63;
+    --secondary-color: #f8bbd0;
+    --accent-color: #c2185b;
+    --text-color: #333;
+    --light-text: #666;
+    --white: #fff;
+    --light-bg: #fdf2f5;
+    --gradient: linear-gradient(135deg, #fce4ec 0%, #f8bbd0 100%);
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Lato', sans-serif;
+    color: var(--text-color);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+h1, h2, h3 {
+    font-family: 'Playfair Display', serif;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Hero Section with Sliding Animation */
+.hero {
+    height: 100vh;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--gradient);
+    overflow: hidden;
+}
+
+.hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+    animation: slideIn 2s ease-in-out;
+}
+
+@keyframes slideIn {
+    0% {
+        left: -100%;
+    }
+    100% {
+        left: 100%;
+    }
+}
+
+.hero-content {
+    text-align: center;
+    z-index: 10;
+    opacity: 0;
+    transform: translateY(30px);
+    animation: fadeInUp 1s ease-out 0.5s forwards;
+}
+
+@keyframes fadeInUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.hero-text h1 {
+    font-size: 4rem;
+    color: var(--accent-color);
+    margin-bottom: 10px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+}
+
+.hero-text .subtitle {
+    font-size: 1.5rem;
+    color: var(--light-text);
+    margin-bottom: 20px;
+}
+
+.heart-icon {
+    font-size: 3rem;
+    color: var(--primary-color);
+    animation: heartbeat 1.5s ease-in-out infinite;
+    display: inline-block;
+}
+
+@keyframes heartbeat {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.1);
+    }
+}
+
+.hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><text y=".9em" font-size="80">💕</text></svg>') repeat;
+    opacity: 0.05;
+    pointer-events: none;
+}
+
+/* About Section */
+.about {
+    padding: 80px 0;
+    background: var(--white);
+    text-align: center;
+}
+
+.about h2 {
+    font-size: 2.5rem;
+    color: var(--accent-color);
+    margin-bottom: 20px;
+}
+
+.about-intro {
+    font-size: 1.2rem;
+    color: var(--light-text);
+    max-width: 700px;
+    margin: 0 auto 40px;
+}
+
+.couple-stats {
+    display: flex;
+    justify-content: center;
+    gap: 50px;
+    flex-wrap: wrap;
+}
+
+.stat {
+    text-align: center;
+}
+
+.stat-number {
+    display: block;
+    font-size: 3rem;
+    font-family: 'Playfair Display', serif;
+    color: var(--primary-color);
+    font-weight: 700;
+}
+
+.stat-label {
+    font-size: 1rem;
+    color: var(--light-text);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+/* Perpetua Section */
+.perpetua {
+    padding: 80px 0;
+    background: var(--light-bg);
+}
+
+.perpetua h2 {
+    text-align: center;
+    font-size: 2.5rem;
+    color: var(--accent-color);
+    margin-bottom: 40px;
+}
+
+.perpetua-card {
+    display: flex;
+    gap: 40px;
+    align-items: center;
+    background: var(--white);
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 10px 40px rgba(233, 30, 99, 0.1);
+}
+
+.perpetua-image {
+    flex: 1;
+    min-width: 250px;
+}
+
+.image-placeholder {
+    width: 100%;
+    height: 300px;
+    background: var(--gradient);
+    border-radius: 15px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-size: 4rem;
+    color: var(--primary-color);
+}
+
+.image-placeholder p {
+    font-size: 1rem;
+    color: var(--light-text);
+    margin-top: 10px;
+}
+
+.perpetua-info {
+    flex: 1.5;
+    min-width: 300px;
+}
+
+.perpetua-info h3 {
+    font-size: 1.8rem;
+    color: var(--accent-color);
+    margin-bottom: 20px;
+}
+
+.perpetua-info p {
+    color: var(--light-text);
+    margin-bottom: 15px;
+    line-height: 1.8;
+}
+
+.perpetua-info blockquote {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    font-style: italic;
+    color: var(--primary-color);
+    border-left: 4px solid var(--secondary-color);
+    padding-left: 20px;
+    margin-top: 20px;
+}
+
+/* Gallery Section */
+.gallery {
+    padding: 80px 0;
+    background: var(--white);
+    text-align: center;
+}
+
+.gallery h2 {
+    font-size: 2.5rem;
+    color: var(--accent-color);
+    margin-bottom: 10px;
+}
+
+.gallery-intro {
+    color: var(--light-text);
+    margin-bottom: 40px;
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.gallery-item {
+    aspect-ratio: 1;
+    overflow: hidden;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+}
+
+.gallery-placeholder {
+    width: 100%;
+    height: 100%;
+    background: var(--gradient);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3rem;
+    color: var(--primary-color);
+    transition: transform 0.3s ease;
+}
+
+.gallery-item:hover .gallery-placeholder {
+    transform: scale(1.05);
+}
+
+/* Love Letter Section */
+.love-letter {
+    padding: 80px 0;
+    background: var(--gradient);
+}
+
+.love-letter h2 {
+    text-align: center;
+    font-size: 2.5rem;
+    color: var(--accent-color);
+    margin-bottom: 40px;
+}
+
+.letter {
+    background: var(--white);
+    padding: 50px;
+    border-radius: 20px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.salutation {
+    font-size: 1.5rem;
+    color: var(--primary-color);
+    margin-bottom: 25px;
+    font-family: 'Playfair Display', serif;
+}
+
+.letter p {
+    color: var(--light-text);
+    margin-bottom: 20px;
+    line-height: 1.9;
+    font-size: 1.1rem;
+}
+
+.closing {
+    text-align: right;
+    margin-top: 30px !important;
+}
+
+.signature {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    color: var(--accent-color);
+    font-style: italic;
+}
+
+/* Footer */
+footer {
+    padding: 40px 0;
+    background: var(--accent-color);
+    text-align: center;
+    color: var(--white);
+}
+
+.footer-content {
+    opacity: 0;
+    animation: fadeInUp 1s ease-out 0.5s forwards;
+}
+
+.footer-title {
+    font-size: 1.8rem;
+    margin-bottom: 10px;
+}
+
+.footer-text {
+    font-size: 1.1rem;
+    margin-bottom: 15px;
+    opacity: 0.9;
+}
+
+.copyright {
+    font-size: 0.9rem;
+    opacity: 0.7;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .hero-text h1 {
+        font-size: 2.5rem;
+    }
+
+    .hero-text .subtitle {
+        font-size: 1.2rem;
+    }
+
+    .about h2,
+    .perpetua h2,
+    .gallery h2,
+    .love-letter h2 {
+        font-size: 2rem;
+    }
+
+    .perpetua-card {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .perpetua-info blockquote {
+        text-align: left;
+    }
+
+    .couple-stats {
+        gap: 30px;
+    }
+
+    .letter {
+        padding: 30px 20px;
+    }
+
+    .stat-number {
+        font-size: 2.5rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero-text h1 {
+        font-size: 2rem;
+    }
+
+    .hero-text .subtitle {
+        font-size: 1rem;
+    }
+
+    .heart-icon {
+        font-size: 2rem;
+    }
+
+    .about,
+    .perpetua,
+    .gallery,
+    .love-letter {
+        padding: 60px 0;
+    }
+
+    .couple-stats {
+        flex-direction: column;
+        gap: 20px;
+    }
+}
